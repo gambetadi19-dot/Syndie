@@ -102,8 +102,8 @@ body::after{ /* soft vignette */
 }
 .hint{font-size:.8rem;color:#c8a5bc;margin-top:14px;letter-spacing:.06em}
 
-/* per-letter animation for the name */
-.letter{display:inline-block;opacity:0;animation:letterIn .7s cubic-bezier(.22,1,.36,1) forwards}
+/* per-letter animation for the name (RENAMED to fix bug) */
+.split-letter{display:inline-block;opacity:0;animation:letterIn .7s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes letterIn{from{opacity:0;transform:translateY(30px) rotate(6deg)}to{opacity:1;transform:none}}
 
 /* ============ BUTTONS ============ */
@@ -184,8 +184,8 @@ body::after{ /* soft vignette */
   font-family:'Caveat',cursive;font-size:1.05rem;color:#5a2740;font-weight:700;
 }
 
-/* ============ LETTER ============ */
-.letter{
+/* ============ LETTER (RENAMED to .love-letter) ============ */
+.love-letter{
   max-width:600px;width:100%;
   background:linear-gradient(180deg,#fffaf4,#ffeef6);
   color:#4a2233;border-radius:20px;text-align:left;
@@ -195,12 +195,12 @@ body::after{ /* soft vignette */
   box-shadow:0 34px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.4) inset;
   position:relative;
 }
-.letter::before{
+.love-letter::before{
   content:'💌';position:absolute;top:-20px;left:50%;transform:translateX(-50%);
   font-size:2rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));
 }
-.letter p{margin-bottom:.75em}
-.letter p:last-child{margin-bottom:0;text-align:right;font-size:1.05em}
+.love-letter p{margin-bottom:.75em}
+.love-letter p:last-child{margin-bottom:0;text-align:right;font-size:1.05em}
 
 /* ============ FINALE ============ */
 .bigheart{
@@ -221,6 +221,16 @@ body::after{ /* soft vignette */
   pointer-events:none;
 }
 .surprise.show{opacity:1;transform:none}
+
+/* ============ LANDING PAGE UPGRADES ============ */
+.landing-heart {
+  font-size: clamp(4.5rem, 18vw, 7rem);
+  line-height: 1;
+  animation: pulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 45px rgba(255,107,157,0.85));
+  margin-bottom: 20px;
+  display: inline-block;
+}
 
 /* ============ NAV ============ */
 .nav{
@@ -247,18 +257,26 @@ body::after{ /* soft vignette */
 </head>
 <body>
 
+<!-- BACKGROUND MUSIC -->
+<audio id="bg-music" loop>
+  <!-- This is a beautiful, free romantic piano track. You can replace this link with a local file like <source src="perfect.mp3" type="audio/mpeg"> -->
+  <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
 <div id="hearts"></div>
 <canvas id="confetti"></canvas>
 
 <main id="app">
 
-  <!-- ============ PAGE 1 : INTRO ============ -->
+  <!-- ============ PAGE 1 : INTRO (UPGRADED) ============ -->
   <section class="page active">
+    <div class="landing-heart">💝</div>
     <p class="eyebrow">A little something · made with love</p>
     <h1 class="name" data-split>Sindisiwe</h1>
     <h1 class="name surname" data-split>Sithole</h1>
     <p class="sub">Today the whole world gets to celebrate the person who makes mine brighter. But this one's just from me to you.</p>
-    <button class="btn" data-next>Open your gift 🎁</button>
+    <button class="btn" data-next id="startBtn">Open your gift 🎁</button>
+    <p class="hint" style="margin-top: 12px; font-size: 0.75rem; opacity: 0.7;">(Turn up your volume 🔊)</p>
   </section>
 
   <!-- ============ PAGE 2 : HAPPY BIRTHDAY ============ -->
@@ -283,32 +301,32 @@ body::after{ /* soft vignette */
     <p class="sub" style="margin-top:8px">Every photo of you is my favourite photo of you.</p>
     <div class="gallery">
       <div class="polaroid" style="--r:-4deg">
-        <img src="photos/sindi1.JPG" alt="Sindisiwe" onerror="this.removeAttribute('src')">
+        <img src="photos/sindi1.jpg" alt="Sindisiwe" onerror="this.removeAttribute('src')">
         <span>my favourite smile</span>
       </div>
       <div class="polaroid" style="--r:3deg">
-        <img src="photos/sindi2.JPG" alt="Sindisiwe" onerror="this.removeAttribute('src')">
+        <img src="photos/sindi2.jpg" alt="Sindisiwe" onerror="this.removeAttribute('src')">
         <span>us, always</span>
       </div>
       <div class="polaroid" style="--r:-2deg">
-        <img src="photos/sindi3.JPG" alt="Sindisiwe" onerror="this.removeAttribute('src')">
+        <img src="photos/sindi3.jpg" alt="Sindisiwe" onerror="this.removeAttribute('src')">
         <span>that day 💫</span>
       </div>
     </div>
     <button class="btn" data-next>Read my letter 💌</button>
   </section>
 
-  <!-- ============ PAGE 5 : LETTER ============ -->
+  <!-- ============ PAGE 5 : LETTER (FIXED) ============ -->
   <section class="page">
-  <div class="letter">
-    <p>My dearest Sindisiwe,</p>
-    <p>I don't think you realise how much light you carry, even from miles away. You still have this quiet way of making everything feel warmer, funnier, and easier — and nobody has ever made me feel as seen as you do.</p>
-    <p>Thank you for your laugh, your patience, your chaos, your softness. Thank you for turning ordinary Tuesdays — even across the distance — into my favourite memories.</p>
-    <p>Happy birthday, my love. Here's to this year being gentle with you, to counting down the miles until I'm next to you again, and to me being right there for all of it.</p>
-    <p>Yours, always &#128151;</p>
-  </div>
-  <button class="btn" data-next>One last thing &#10024;</button>
-</section>
+    <div class="love-letter">
+      <p>My dearest Sindisiwe,</p>
+      <p>I don't think you realise how much light you carry, even from miles away. You still have this quiet way of making everything feel warmer, funnier, and easier — and nobody has ever made me feel as seen as you do.</p>
+      <p>Thank you for your laugh, your patience, your chaos, your softness. Thank you for turning ordinary Tuesdays — even across the distance — into my favourite memories.</p>
+      <p>Happy birthday, my love. Here's to this year being gentle with you, to counting down the miles until I'm next to you again, and to me being right there for all of it.</p>
+      <p>Yours, always 💗</p>
+    </div>
+    <button class="btn" data-next>One last thing ✨</button>
+  </section>
 
   <!-- ============ PAGE 6 : FINALE ============ -->
   <section class="page">
@@ -345,13 +363,20 @@ const REASONS = [
 ];
 
 /* =========================================================
-   PAGE ENGINE
+   PAGE ENGINE & MUSIC
    ========================================================= */
 const pages = [...document.querySelectorAll('.page')];
 const dotsBox = document.getElementById('dots');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
+const bgMusic = document.getElementById('bg-music');
 let current = 0;
+
+// Music Autoplay logic: Starts when she clicks "Open your gift"
+document.getElementById('startBtn').addEventListener('click', () => {
+  bgMusic.volume = 0.5; // Set volume to 50%
+  bgMusic.play().catch(e => console.log("Audio play blocked by browser:", e));
+});
 
 pages.forEach((_, i) => {
   const d = document.createElement('button');
@@ -375,10 +400,10 @@ function go(n){
 }
 
 function onEnter(n){
-  if(n === 1){                                   // birthday page
+  if(n === 1){
     setTimeout(() => burst(innerWidth/2, innerHeight*0.34, 130), 180);
   }
-  if(n === 5){                                   // finale
+  if(n === 5){
     setTimeout(() => burst(innerWidth/2, innerHeight*0.42, 90), 300);
   }
 }
@@ -405,14 +430,14 @@ addEventListener('touchend', e => {
 }, {passive:true});
 
 /* =========================================================
-   SPLIT-TEXT ANIMATION (name)
+   SPLIT-TEXT ANIMATION (Class renamed to .split-letter)
    ========================================================= */
 document.querySelectorAll('[data-split]').forEach(el => {
   const text = el.textContent.trim();
   el.textContent = '';
   [...text].forEach((ch, i) => {
     const s = document.createElement('span');
-    s.className = 'letter';
+    s.className = 'split-letter'; // FIXED: Now it won't break the letter page
     s.textContent = ch === ' ' ? '\u00A0' : ch;
     s.style.animationDelay = (0.25 + i * 0.05) + 's';
     el.appendChild(s);
